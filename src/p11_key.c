@@ -361,11 +361,10 @@ int pkcs11_ec_keygen(PKCS11_SLOT_private *slot, const char *curve,
 	if (label)
 		pkcs11_addattr_s(&pubtmpl, CKA_LABEL, label);
 	pkcs11_addattr_bool(&pubtmpl, CKA_TOKEN, TRUE);
-	pkcs11_addattr_bool(&pubtmpl, CKA_DERIVE, TRUE);
-	pkcs11_addattr_bool(&pubtmpl, CKA_WRAP, FALSE);
 	pkcs11_addattr_bool(&pubtmpl, CKA_VERIFY, TRUE);
-	pkcs11_addattr_bool(&pubtmpl, CKA_VERIFY_RECOVER, FALSE);
-	pkcs11_addattr_bool(&pubtmpl, CKA_ENCRYPT, FALSE);
+	pkcs11_addattr_bool(&pubtmpl, CKA_DERIVE, TRUE);
+	pkcs11_addattr_bool(&pubtmpl, CKA_ENCRYPT, TRUE);
+	pkcs11_addattr_bool(&pubtmpl, CKA_WRAP, FALSE);
 	pkcs11_addattr(&pubtmpl, CKA_ECDSA_PARAMS, ecdsa_params, ecdsa_params_len);
 
 	/* privkey attributes */
@@ -373,12 +372,10 @@ int pkcs11_ec_keygen(PKCS11_SLOT_private *slot, const char *curve,
 	if (label)
 		pkcs11_addattr_s(&privtmpl, CKA_LABEL, label);
 	pkcs11_addattr_bool(&privtmpl, CKA_TOKEN, TRUE);
-	pkcs11_addattr_bool(&privtmpl, CKA_PRIVATE, TRUE);
-	pkcs11_addattr_bool(&privtmpl, CKA_SENSITIVE, TRUE);
-	pkcs11_addattr_bool(&privtmpl, CKA_DERIVE, TRUE);
-	pkcs11_addattr_bool(&privtmpl, CKA_UNWRAP, FALSE);
 	pkcs11_addattr_bool(&privtmpl, CKA_SIGN, TRUE);
-	pkcs11_addattr_bool(&privtmpl, CKA_DECRYPT, FALSE);
+	pkcs11_addattr_bool(&privtmpl, CKA_DERIVE, TRUE);
+	pkcs11_addattr_bool(&privtmpl, CKA_DECRYPT, TRUE);
+	pkcs11_addattr_bool(&privtmpl, CKA_UNWRAP, FALSE);
 
 	/* call the pkcs11 module to create the key pair */
 	rv = CRYPTOKI_call(ctx, C_GenerateKeyPair(
